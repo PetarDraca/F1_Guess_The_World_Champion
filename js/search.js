@@ -1,4 +1,4 @@
-export function initializeSearch(onSelect) {
+export async function initializeSearch(onSelect) {
 	const searchInput = document.querySelector("#driver-search");
 	const suggestionsList = document.querySelector("#champion-suggestions");
 	const searchStatus = document.querySelector("#search-status");
@@ -146,6 +146,10 @@ export function initializeSearch(onSelect) {
 			champions = data.filter((champion) =>
 				typeof champion.driver === "string" && Number.isInteger(champion.season)
 			);
+			if (champions.length === 0) {
+				throw new Error("Champion data contains no searchable seasons.");
+			}
+			searchInput.disabled = false;
 			setSearchStatus("");
 		} catch (error) {
 			setSearchStatus("Champion seasons could not be loaded. Open this page through a local web server.");
@@ -153,5 +157,5 @@ export function initializeSearch(onSelect) {
 		}
 	}
 
-	loadChampions();
+	await loadChampions();
 }

@@ -1,4 +1,4 @@
-export function initializeGuessHistory() {
+export function initializeGuessHistory(compareGuess) {
 	const guessList = document.querySelector("#guess-list");
 	const searchInput = document.querySelector("#driver-search");
 	const searchStatus = document.querySelector("#search-status");
@@ -9,26 +9,43 @@ export function initializeGuessHistory() {
 
 	const guessSlots = Array.from(guessList.querySelectorAll(".guess-slot"));
 	let guessCount = 0;
+	let gameWon = false;
 
 	return function addGuess(champion) {
-		if (guessCount >= guessSlots.length) {
+		if (gameWon || guessCount >= guessSlots.length) {
 			return false;
 		}
 
+		const comparison = compareGuess(champion);
 		const decade = `${Math.floor(champion.season / 10) * 10}s`;
 		const attributes = [
-			`${champion.driver} - ${champion.season}`,
-			decade,
-			champion.team,
-			champion.wins,
-			champion.poles,
-			champion.podiums,
-			champion.points,
+			{ value: `${champion.driver} - ${champion.season}`, comparison: comparison.driverSeason },
+			{ value: decade, comparison: comparison.decade },
+			{ value: champion.team, comparison: comparison.team },
+			{ value: champion.wins, comparison: comparison.wins },
+			{ value: champion.poles, comparison: comparison.poles },
+			{ value: champion.podiums, comparison: comparison.podiums },
+			{ value: champion.points, comparison: comparison.points },
 		];
 		const row = guessSlots[guessCount];
-		const cells = attributes.map((attribute) => {
+		const cells = attributes.map(({ value, comparison: attributeComparison }) => {
 			const cell = document.createElement("td");
-			cell.textContent = String(attribute);
+			const state = comparison.isCorrectAnswer ? "correct" : attributeComparison.state;
+			cell.classList.add("comparison-cell", `comparison-cell--${state}`);
+			cell.textContent = String(value);
+
+			if (!comparison.isCorrectAnswer && attributeComparison.arrow) {
+				const arrow = document.createElement("span");
+				arrow.className = "comparison-arrow";
+				arrow.setAttribute("role", "img");
+				arrow.setAttribute(
+					"aria-label",
+					attributeComparison.arrow === "up" ? "Answer is higher" : "Answer is lower"
+				);
+				arrow.textContent = attributeComparison.arrow === "up" ? "↑" : "↓";
+				cell.append(" ", arrow);
+			}
+
 			return cell;
 		});
 
@@ -36,7 +53,10 @@ export function initializeGuessHistory() {
 		row.removeAttribute("aria-hidden");
 		guessCount += 1;
 
-		if (guessCount === guessSlots.length) {
+		if (comparison.isCorrectAnswer) {
+			gameWon = true;
+			searchInput.disabled = true;
+		} else if (guessCount === guessSlots.length) {
 			searchInput.disabled = true;
 			searchInput.placeholder = "All 8 guesses used";
 			searchStatus.textContent = "All 8 guesses used.";

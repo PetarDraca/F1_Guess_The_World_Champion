@@ -146,6 +146,23 @@
 	text-align: left;
 }
 
+.guess-slot td.comparison-cell--correct {
+	border-color: rgba(106, 197, 135, 0.6);
+	background: #17432f;
+	color: #e5f6ea;
+}
+
+.guess-slot td.comparison-cell--close {
+	border-color: rgba(231, 190, 77, 0.65);
+	background: #554318;
+	color: #fff2c7;
+}
+
+.comparison-arrow {
+	font-size: 1.05em;
+	font-weight: 700;
+}
+
 @media (max-width: 720px) {
 	.guess-history {
 		overflow-x: auto;
