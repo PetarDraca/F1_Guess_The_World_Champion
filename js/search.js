@@ -1,4 +1,4 @@
-export function initializeSearch() {
+export function initializeSearch(onSelect) {
 	const searchInput = document.querySelector("#driver-search");
 	const suggestionsList = document.querySelector("#champion-suggestions");
 	const searchStatus = document.querySelector("#search-status");
@@ -48,10 +48,16 @@ export function initializeSearch() {
 	}
 
 	function chooseSuggestion(champion) {
-		searchInput.value = `${champion.driver} - ${champion.season}`;
+		if (!onSelect(champion)) {
+			return;
+		}
+
+		searchInput.value = "";
 		hideSuggestions();
-		setSearchStatus("");
-		searchInput.focus();
+		if (!searchInput.disabled) {
+			setSearchStatus("");
+			searchInput.focus();
+		}
 	}
 
 	function renderSuggestions() {
