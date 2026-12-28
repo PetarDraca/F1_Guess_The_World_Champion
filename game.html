@@ -11,24 +11,29 @@
 <body>
 	<main class="game-screen">
 		<section class="game-panel" aria-label="Champion guessing game">
-			<label class="search-label" for="driver-search">Search for a champion</label>
-			<div class="search-control">
-				<input
-					class="driver-search"
-					type="search"
-					id="driver-search"
-					name="driver-search"
-					placeholder="Search driver or season..."
-					autocomplete="off"
-					disabled
-					role="combobox"
-					aria-autocomplete="list"
-					aria-expanded="false"
-					aria-controls="champion-suggestions"
-					aria-describedby="search-status"
-				>
-				<ul class="search-suggestions" id="champion-suggestions" role="listbox" aria-label="Champion seasons" hidden></ul>
-				<p class="search-status" id="search-status" role="status" aria-live="polite" hidden></p>
+			<div class="game-controls">
+				<div class="search-panel">
+					<label class="search-label" for="driver-search">Search for a champion</label>
+					<div class="search-control">
+						<input
+							class="driver-search"
+							type="search"
+							id="driver-search"
+							name="driver-search"
+							placeholder="Search driver or season..."
+							autocomplete="off"
+							disabled
+							role="combobox"
+							aria-autocomplete="list"
+							aria-expanded="false"
+							aria-controls="champion-suggestions"
+							aria-describedby="search-status"
+						>
+						<ul class="search-suggestions" id="champion-suggestions" role="listbox" aria-label="Champion seasons" hidden></ul>
+						<p class="search-status" id="search-status" role="status" aria-live="polite" hidden></p>
+					</div>
+				</div>
+				<div class="mystery-box" role="img" aria-label="Mystery world champion">?</div>
 			</div>
 
 			<div class="guess-history">

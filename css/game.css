@@ -8,6 +8,32 @@
 	margin: 0 auto;
 }
 
+.game-controls {
+	display: flex;
+	align-items: flex-end;
+	gap: 1rem;
+	width: 100%;
+}
+
+.search-panel {
+	flex: 1;
+	min-width: 0;
+}
+
+.mystery-box {
+	display: grid;
+	flex: 0 0 20rem;
+	width: 4.5rem;
+	aspect-ratio: 2;
+	place-items: center;
+	border: 1px solid var(--color-gold);
+	background: #000;
+	color: var(--color-gold);
+	font-family: Georgia, serif;
+	font-size: 2rem;
+	line-height: 1;
+}
+
 .search-label {
 	display: block;
 	margin-bottom: 0.65rem;
