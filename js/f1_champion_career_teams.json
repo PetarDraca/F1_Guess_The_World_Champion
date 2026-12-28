@@ -1,0 +1,283 @@
+[
+  {
+    "driver": "Giuseppe Farina",
+    "careerTeams": [
+      "Alfa Romeo",
+      "Ferrari"
+    ]
+  },
+  {
+    "driver": "Juan Manuel Fangio",
+    "careerTeams": [
+      "Alfa Romeo",
+      "Maserati",
+      "Mercedes",
+      "Ferrari"
+    ]
+  },
+  {
+    "driver": "Alberto Ascari",
+    "careerTeams": [
+      "Ferrari",
+      "Maserati"
+    ]
+  },
+  {
+    "driver": "Mike Hawthorn",
+    "careerTeams": [
+      "Cooper",
+      "Ferrari",
+      "Maserati",
+      "BRM"
+    ]
+  },
+  {
+    "driver": "Jack Brabham",
+    "careerTeams": [
+      "Cooper",
+      "Maserati",
+      "Lotus",
+      "Brabham"
+    ]
+  },
+  {
+    "driver": "Phil Hill",
+    "careerTeams": [
+      "Maserati",
+      "Ferrari",
+      "Cooper",
+      "Lotus"
+    ]
+  },
+  {
+    "driver": "Graham Hill",
+    "careerTeams": [
+      "Lotus",
+      "BRM",
+      "Brabham"
+    ]
+  },
+  {
+    "driver": "Jim Clark",
+    "careerTeams": [
+      "Lotus"
+    ]
+  },
+  {
+    "driver": "John Surtees",
+    "careerTeams": [
+      "Lotus",
+      "Cooper",
+      "Ferrari",
+      "BRM",
+      "McLaren"
+    ]
+  },
+  {
+    "driver": "Denny Hulme",
+    "careerTeams": [
+      "Brabham",
+      "McLaren"
+    ]
+  },
+  {
+    "driver": "Jackie Stewart",
+    "careerTeams": [
+      "BRM",
+      "Matra",
+      "Tyrrell"
+    ]
+  },
+  {
+    "driver": "Jochen Rindt",
+    "careerTeams": [
+      "Brabham",
+      "Cooper",
+      "Lotus"
+    ]
+  },
+  {
+    "driver": "Emerson Fittipaldi",
+    "careerTeams": [
+      "Lotus",
+      "McLaren"
+    ]
+  },
+  {
+    "driver": "Niki Lauda",
+    "careerTeams": [
+      "BRM",
+      "Ferrari",
+      "Brabham",
+      "McLaren"
+    ]
+  },
+  {
+    "driver": "James Hunt",
+    "careerTeams": [
+      "McLaren"
+    ]
+  },
+  {
+    "driver": "Mario Andretti",
+    "careerTeams": [
+      "Lotus",
+      "Ferrari",
+      "Alfa Romeo",
+      "Williams"
+    ]
+  },
+  {
+    "driver": "Jody Scheckter",
+    "careerTeams": [
+      "McLaren",
+      "Tyrrell",
+      "Ferrari"
+    ]
+  },
+  {
+    "driver": "Alan Jones",
+    "careerTeams": [
+      "Williams"
+    ]
+  },
+  {
+    "driver": "Nelson Piquet",
+    "careerTeams": [
+      "McLaren",
+      "Brabham",
+      "Williams",
+      "Lotus",
+      "Benetton"
+    ]
+  },
+  {
+    "driver": "Keke Rosberg",
+    "careerTeams": [
+      "Williams",
+      "McLaren"
+    ]
+  },
+  {
+    "driver": "Alain Prost",
+    "careerTeams": [
+      "McLaren",
+      "Renault",
+      "Ferrari",
+      "Williams"
+    ]
+  },
+  {
+    "driver": "Ayrton Senna",
+    "careerTeams": [
+      "Lotus",
+      "McLaren",
+      "Williams"
+    ]
+  },
+  {
+    "driver": "Nigel Mansell",
+    "careerTeams": [
+      "Lotus",
+      "Williams",
+      "Ferrari",
+      "McLaren"
+    ]
+  },
+  {
+    "driver": "Michael Schumacher",
+    "careerTeams": [
+      "Benetton",
+      "Ferrari",
+      "Mercedes"
+    ]
+  },
+  {
+    "driver": "Damon Hill",
+    "careerTeams": [
+      "Brabham",
+      "Williams"
+    ]
+  },
+  {
+    "driver": "Jacques Villeneuve",
+    "careerTeams": [
+      "Williams",
+      "Renault"
+    ]
+  },
+  {
+    "driver": "Mika Häkkinen",
+    "careerTeams": [
+      "Lotus",
+      "McLaren"
+    ]
+  },
+  {
+    "driver": "Fernando Alonso",
+    "careerTeams": [
+      "Renault",
+      "McLaren",
+      "Ferrari"
+    ]
+  },
+  {
+    "driver": "Kimi Räikkönen",
+    "careerTeams": [
+      "McLaren",
+      "Ferrari",
+      "Lotus",
+      "Alfa Romeo"
+    ]
+  },
+  {
+    "driver": "Lewis Hamilton",
+    "careerTeams": [
+      "McLaren",
+      "Mercedes",
+      "Ferrari"
+    ]
+  },
+  {
+    "driver": "Jenson Button",
+    "careerTeams": [
+      "Williams",
+      "Benetton",
+      "Renault",
+      "Brawn",
+      "McLaren"
+    ]
+  },
+  {
+    "driver": "Sebastian Vettel",
+    "careerTeams": [
+      "Red Bull",
+      "Ferrari"
+    ]
+  },
+  {
+    "driver": "Nico Rosberg",
+    "careerTeams": [
+      "Williams",
+      "Mercedes"
+    ]
+  },
+  {
+    "driver": "Max Verstappen",
+    "careerTeams": [
+      "Red Bull"
+    ]
+  },
+  {
+    "driver": "Lando Norris",
+    "careerTeams": [
+      "McLaren"
+    ]
+  },
+  {
+    "driver": "Kimi Antonelli",
+    "careerTeams": [
+      "Mercedes"
+    ]
+  }
+]

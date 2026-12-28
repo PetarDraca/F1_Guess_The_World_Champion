@@ -1,0 +1,110 @@
+:root {
+	color-scheme: dark;
+	--color-background: #101113;
+	--color-text: #f3f0e8;
+	--color-gold: #d8b66a;
+	--color-gold-hover: #e5ca8c;
+	--color-red-accent: rgba(90, 24, 32, 0.34);
+	--color-button-text: #171510;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	min-width: 320px;
+	min-height: 100vh;
+	margin: 0;
+	background-color: var(--color-background);
+	background-image:
+		linear-gradient(135deg, transparent 0 72%, rgba(216, 182, 106, 0.2) 72% 72.08%, transparent 72.08%),
+		linear-gradient(135deg, transparent 0 73%, var(--color-red-accent) 73% 73.18%, transparent 73.18%),
+		linear-gradient(135deg, var(--color-background) 0%, var(--color-background) 58%, #181012 100%);
+	color: var(--color-text);
+	font-family: "Segoe UI", sans-serif;
+}
+
+.home-screen {
+	display: grid;
+	min-height: 100vh;
+	place-items: center;
+	padding: 2rem 1.25rem;
+}
+
+.home-content {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2.25rem;
+	text-align: center;
+}
+
+.home-title {
+	margin: 0;
+	font-size: 3.5rem;
+	font-weight: 500;
+	line-height: 1.08;
+}
+
+.title-intro {
+	letter-spacing: 0;
+}
+
+.title-highlight {
+	color: var(--color-gold);
+	font-family: "Bodoni MT", "Didot", "Georgia", serif;
+	font-size: 1.08em;
+	font-style: italic;
+	font-weight: 500;
+}
+
+.play-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 9rem;
+	min-height: 3.25rem;
+	padding: 0.75rem 2rem;
+	border: 1px solid var(--color-gold);
+	border-radius: 2px;
+	background: var(--color-gold);
+	color: var(--color-button-text);
+	cursor: pointer;
+	font: inherit;
+	font-size: 1rem;
+	font-weight: 650;
+	text-decoration: none;
+	transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.play-button:hover {
+	border-color: var(--color-gold-hover);
+	background: var(--color-gold-hover);
+}
+
+.play-button:focus-visible {
+	outline: 2px solid var(--color-text);
+	outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+	.home-title {
+		font-size: 2.75rem;
+	}
+
+	.home-content {
+		gap: 1.75rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}
