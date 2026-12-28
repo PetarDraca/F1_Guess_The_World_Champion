@@ -1,0 +1,148 @@
+.game-screen {
+	min-height: 100vh;
+	padding: clamp(2rem, 7vh, 5rem) 1.25rem;
+}
+
+.game-panel {
+	width: min(100%, 960px);
+	margin: 0 auto;
+}
+
+.search-label {
+	display: block;
+	margin-bottom: 0.65rem;
+	color: var(--color-gold);
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+
+.search-control {
+	position: relative;
+	width: min(100%, 32rem);
+}
+
+.driver-search {
+	width: 100%;
+	min-height: 3.25rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid rgba(216, 182, 106, 0.45);
+	border-radius: 2px;
+	background: rgba(16, 17, 19, 0.88);
+	color: var(--color-text);
+	font: inherit;
+}
+
+.driver-search::placeholder {
+	color: rgba(243, 240, 232, 0.55);
+}
+
+.driver-search:focus-visible {
+	border-color: var(--color-gold);
+	outline: 2px solid rgba(216, 182, 106, 0.35);
+	outline-offset: 2px;
+}
+
+.search-suggestions {
+	position: absolute;
+	z-index: 1;
+	top: calc(100% + 0.35rem);
+	left: 0;
+	width: 100%;
+	max-height: 18rem;
+	margin: 0;
+	padding: 0.35rem;
+	overflow-y: auto;
+	border: 1px solid rgba(216, 182, 106, 0.42);
+	background: #171719;
+	list-style: none;
+}
+
+.search-suggestions[hidden],
+.search-status[hidden] {
+	display: none;
+}
+
+.search-suggestion {
+	padding: 0.7rem 0.75rem;
+	border-left: 2px solid transparent;
+	color: var(--color-text);
+	cursor: pointer;
+}
+
+.search-suggestion:hover,
+.search-suggestion[aria-selected="true"] {
+	border-left-color: var(--color-gold);
+	background: rgba(216, 182, 106, 0.1);
+}
+
+.search-status {
+	margin: 0.65rem 0 0;
+	color: rgba(243, 240, 232, 0.7);
+	font-size: 0.9rem;
+}
+
+.guess-history {
+	margin-top: 2rem;
+	border: 1px solid rgba(216, 182, 106, 0.3);
+	background: rgba(16, 17, 19, 0.72);
+}
+
+.guess-table {
+	width: 100%;
+	min-width: 680px;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.guess-table caption {
+	padding: 1rem;
+	color: var(--color-text);
+	font-size: 0.95rem;
+	font-weight: 600;
+	text-align: left;
+}
+
+.guess-table th {
+	padding: 0.75rem 0.5rem;
+	border-top: 1px solid rgba(216, 182, 106, 0.24);
+	border-bottom: 1px solid rgba(216, 182, 106, 0.24);
+	color: var(--color-gold);
+	font-size: 0.78rem;
+	font-weight: 600;
+	text-align: center;
+}
+
+.guess-table th:first-child {
+	width: 23%;
+	text-align: left;
+}
+
+.guess-table th:nth-child(2) {
+	width: 13%;
+}
+
+.guess-table th:nth-child(3) {
+	width: 18%;
+}
+
+.guess-table th:nth-child(n + 4) {
+	width: 11.5%;
+}
+
+.guess-slot {
+	height: 4.25rem;
+}
+
+.guess-slot:not(:last-child) td {
+	border-bottom: 1px solid rgba(243, 240, 232, 0.08);
+}
+
+.guess-slot td {
+	padding: 0.5rem;
+}
+
+@media (max-width: 720px) {
+	.guess-history {
+		overflow-x: auto;
+	}
+}
