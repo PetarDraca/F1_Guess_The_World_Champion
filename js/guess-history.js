@@ -12,6 +12,48 @@ export function initializeGuessHistory(compareGuess) {
 	let guessCount = 0;
 	let gameWon = false;
 
+	function revealChampion(champion) {
+		const championImage = document.createElement("img");
+		championImage.className = "champion-reveal-image";
+		championImage.src = champion.image;
+		championImage.alt = `${champion.driver}, ${champion.season} Formula One World Champion`;
+
+		mysteryBox.replaceChildren(championImage);
+		mysteryBox.setAttribute("aria-label", championImage.alt);
+
+		const championImageAnimations = typeof championImage.getAnimations === "function"
+			? championImage.getAnimations()
+			: [];
+		const revealCaption = () => {
+			const championCaption = document.createElement("span");
+			championCaption.className = "mystery-caption";
+			championCaption.textContent = `${champion.season} - ${champion.driver}`;
+			mysteryBox.append(championCaption);
+		};
+
+		if (championImageAnimations.length === 0) {
+			revealCaption();
+			return;
+		}
+
+		Promise.all(championImageAnimations.map((animation) => animation.finished.catch(() => {})))
+			.then(revealCaption);
+	}
+
+	function revealAfterCellAnimations(cells, champion) {
+		const animations = cells.flatMap((cell) =>
+			typeof cell.getAnimations === "function" ? cell.getAnimations() : []
+		);
+
+		if (animations.length === 0) {
+			revealChampion(champion);
+			return;
+		}
+
+		Promise.all(animations.map((animation) => animation.finished.catch(() => {})))
+			.then(() => revealChampion(champion));
+	}
+
 	return function addGuess(champion) {
 		if (gameWon || guessCount >= guessSlots.length) {
 			return false;
@@ -57,11 +99,7 @@ export function initializeGuessHistory(compareGuess) {
 		if (comparison.isCorrectAnswer) {
 			gameWon = true;
 			searchInput.disabled = true;
-			const championImage = document.createElement("img");
-			championImage.src = champion.image;
-			championImage.alt = `${champion.driver}, ${champion.season} Formula One World Champion`;
-			mysteryBox.replaceChildren(championImage);
-			mysteryBox.setAttribute("aria-label", championImage.alt);
+			revealAfterCellAnimations(cells, champion);
 		} else if (guessCount === guessSlots.length) {
 			searchInput.disabled = true;
 			searchInput.placeholder = "All 8 guesses used";

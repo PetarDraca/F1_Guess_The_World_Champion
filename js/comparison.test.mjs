@@ -84,7 +84,15 @@ test("only the exact driver-season pair is a win", () => {
 	assert.equal(compareChampionGuess(guess({ driver: "Lewis Hamilton" }), answer, answerCareerTeams).isCorrectAnswer, false);
 });
 
-test("winning guess renders every cell green and disables further guesses", () => {
+test("winning guess waits for the row animation before revealing the image and caption", async () => {
+	let finishCellAnimations;
+	let finishImageAnimation;
+	const cellAnimationsFinished = new Promise((resolve) => {
+		finishCellAnimations = resolve;
+	});
+	const imageAnimationFinished = new Promise((resolve) => {
+		finishImageAnimation = resolve;
+	});
 	const row = {
 		cells: [],
 		classList: { add() {} },
@@ -97,8 +105,10 @@ test("winning guess renders every cell green and disables further guesses", () =
 		children: [],
 		attributes: {},
 		replaceChildren(...children) { this.children = children; },
+		append(...children) { this.children.push(...children); },
 		setAttribute(name, value) { this.attributes[name] = value; },
 	};
+	const originalDocument = globalThis.document;
 	globalThis.document = {
 		querySelector(selector) {
 			return selector === "#guess-list"
@@ -106,26 +116,48 @@ test("winning guess renders every cell green and disables further guesses", () =
 				: selector === "#driver-search" ? input
 					: selector === "#mystery-box" ? mysteryBox : status;
 		},
-		createElement() {
-			return {
+		createElement(tagName) {
+			const element = {
+				tagName,
+				textContent: "",
 				classList: { add(...classes) { this.classes = classes; } },
 				setAttribute() {},
 				append() {},
 			};
+			if (tagName === "td") {
+				element.getAnimations = () => [{ finished: cellAnimationsFinished }];
+			} else if (tagName === "img") {
+				element.getAnimations = () => [{ finished: imageAnimationFinished }];
+			}
+			return element;
 		},
 	};
 
-	const addGuess = initializeGuessHistory((candidate) =>
-		compareChampionGuess(candidate, answer, answerCareerTeams)
-	);
-	assert.equal(addGuess({ ...answer, image: "assets/images/2005-Fernando-Alonso-1.webp" }), true);
-	assert.equal(row.cells.length, 7);
-	assert.ok(row.cells.every((cell) => cell.classList.classes.includes("comparison-cell--correct")));
-	assert.equal(input.disabled, true);
-	assert.equal(mysteryBox.children[0].src, "assets/images/2005-Fernando-Alonso-1.webp");
-	assert.equal(mysteryBox.children[0].alt, "Fernando Alonso, 2005 Formula One World Champion");
-	assert.equal(mysteryBox.attributes["aria-label"], mysteryBox.children[0].alt);
-	assert.equal(addGuess(answer), false);
+	try {
+		const addGuess = initializeGuessHistory((candidate) =>
+			compareChampionGuess(candidate, answer, answerCareerTeams)
+		);
+		assert.equal(addGuess({ ...answer, image: "assets/images/2005-Fernando-Alonso-1.webp" }), true);
+		assert.equal(row.cells.length, 7);
+		assert.ok(row.cells.every((cell) => cell.classList.classes.includes("comparison-cell--correct")));
+		assert.equal(input.disabled, true);
+		assert.equal(mysteryBox.children.length, 0);
+		assert.equal(addGuess(answer), false);
+
+		finishCellAnimations();
+		await new Promise((resolve) => setImmediate(resolve));
+
+		assert.equal(mysteryBox.children[0].src, "assets/images/2005-Fernando-Alonso-1.webp");
+		assert.equal(mysteryBox.children[0].alt, "Fernando Alonso, 2005 Formula One World Champion");
+		assert.equal(mysteryBox.children.length, 1);
+		assert.equal(mysteryBox.attributes["aria-label"], mysteryBox.children[0].alt);
+
+	finishImageAnimation();
+	await new Promise((resolve) => setImmediate(resolve));
+	assert.equal(mysteryBox.children[1].textContent, "2005 - Fernando Alonso");
+	} finally {
+		globalThis.document = originalDocument;
+	}
 });
 
 test("every champion record points to an existing season image", async () => {
