@@ -1,3 +1,5 @@
+import { loadChampions } from "./champion-data.js";
+
 export async function initializeSearch(onSelect) {
 	const searchInput = document.querySelector("#driver-search");
 	const suggestionsList = document.querySelector("#champion-suggestions");
@@ -129,33 +131,13 @@ export async function initializeSearch(onSelect) {
 		}
 	});
 
-	async function loadChampions() {
-		setSearchStatus("Loading champion seasons...");
-
-		try {
-			const response = await fetch("js/f1_champions.json");
-			if (!response.ok) {
-				throw new Error(`Champion data request failed: ${response.status}`);
-			}
-
-			const data = await response.json();
-			if (!Array.isArray(data)) {
-				throw new Error("Champion data must be a list.");
-			}
-
-			champions = data.filter((champion) =>
-				typeof champion.driver === "string" && Number.isInteger(champion.season)
-			);
-			if (champions.length === 0) {
-				throw new Error("Champion data contains no searchable seasons.");
-			}
-			searchInput.disabled = false;
-			setSearchStatus("");
-		} catch (error) {
-			setSearchStatus("Champion seasons could not be loaded. Open this page through a local web server.");
-			console.error(error);
-		}
+	setSearchStatus("Loading champion seasons...");
+	try {
+		champions = await loadChampions();
+		searchInput.disabled = false;
+		setSearchStatus("");
+	} catch (error) {
+		setSearchStatus("Champion seasons could not be loaded. Open this page through a local web server.");
+		console.error(error);
 	}
-
-	await loadChampions();
 }

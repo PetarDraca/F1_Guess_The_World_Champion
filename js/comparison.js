@@ -36,7 +36,7 @@ function teamParts(team) {
 	return team.split("/").map((part) => normalizeLabel(part));
 }
 
-export function compareChampionGuess(guess, answer, answerCareerTeams) {
+function compareChampionGuess(guess, answer, answerCareerTeams) {
 	const isCorrectAnswer =
 		normalizeLabel(guess.driver) === normalizeLabel(answer.driver) &&
 		guess.season === answer.season;

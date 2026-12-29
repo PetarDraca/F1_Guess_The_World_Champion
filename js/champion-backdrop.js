@@ -1,4 +1,6 @@
-export function renderChampionBackdrop(champions, listElement) {
+import { loadChampions } from "./champion-data.js";
+
+function renderChampionBackdrop(champions, listElement) {
 	const orderedChampions = [...champions]
 		.filter((champion) => typeof champion.driver === "string" && Number.isInteger(champion.season))
 		.sort((first, second) => second.season - first.season);
@@ -13,24 +15,14 @@ export function renderChampionBackdrop(champions, listElement) {
 	listElement.replaceChildren(fragment);
 }
 
-export async function initializeChampionBackdrop() {
-	const listElement = document.querySelector("#champion-backdrop-list");	
+async function initializeChampionBackdrop() {
+	const listElement = document.querySelector("#champion-backdrop-list");
 	if (!listElement) {
 		return;
 	}
 
 	try {
-		const response = await fetch("js/f1_champions.json");
-		if (!response.ok) {
-			throw new Error(`Champion data request failed: ${response.status}`);
-		}
-
-		const champions = await response.json();
-		if (!Array.isArray(champions)) {
-			throw new Error("Champion data must be a list.");
-		}
-
-		renderChampionBackdrop(champions, listElement);
+		renderChampionBackdrop(await loadChampions(), listElement);
 	} catch (error) {
 		console.error("Could not load the champion background list.", error);
 	}
