@@ -93,11 +93,18 @@ test("winning guess renders every cell green and disables further guesses", () =
 	};
 	const input = { disabled: false, placeholder: "Search" };
 	const status = { textContent: "", hidden: true };
+	const mysteryBox = {
+		children: [],
+		attributes: {},
+		replaceChildren(...children) { this.children = children; },
+		setAttribute(name, value) { this.attributes[name] = value; },
+	};
 	globalThis.document = {
 		querySelector(selector) {
 			return selector === "#guess-list"
 				? { querySelectorAll: () => [row] }
-				: selector === "#driver-search" ? input : status;
+				: selector === "#driver-search" ? input
+					: selector === "#mystery-box" ? mysteryBox : status;
 		},
 		createElement() {
 			return {
@@ -111,11 +118,20 @@ test("winning guess renders every cell green and disables further guesses", () =
 	const addGuess = initializeGuessHistory((candidate) =>
 		compareChampionGuess(candidate, answer, answerCareerTeams)
 	);
-	assert.equal(addGuess(answer), true);
+	assert.equal(addGuess({ ...answer, image: "assets/images/2005-Fernando-Alonso-1.webp" }), true);
 	assert.equal(row.cells.length, 7);
 	assert.ok(row.cells.every((cell) => cell.classList.classes.includes("comparison-cell--correct")));
 	assert.equal(input.disabled, true);
+	assert.equal(mysteryBox.children[0].src, "assets/images/2005-Fernando-Alonso-1.webp");
+	assert.equal(mysteryBox.children[0].alt, "Fernando Alonso, 2005 Formula One World Champion");
+	assert.equal(mysteryBox.attributes["aria-label"], mysteryBox.children[0].alt);
 	assert.equal(addGuess(answer), false);
+});
+
+test("every champion record points to an existing season image", async () => {
+	const champions = JSON.parse(await readFile("js/f1_champions.json", "utf8"));
+	assert.equal(champions.length, 77);
+	await Promise.all(champions.map((champion) => readFile(champion.image)));
 });
 
 test("career-team data covers every champion and resolves the answer driver's teams", async () => {

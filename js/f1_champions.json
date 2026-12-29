@@ -6,7 +6,8 @@
     "wins": 3,
     "poles": 2,
     "podiums": 3,
-    "points": 30
+    "points": 30,
+    "image": "assets/images/1950-Giuseppe-Farina-1.webp"
   },
   {
     "season": 1951,
@@ -15,7 +16,8 @@
     "wins": 3,
     "poles": 4,
     "podiums": 5,
-    "points": 31
+    "points": 31,
+    "image": "assets/images/1951-Juan-Manuel-Fangio-1.webp"
   },
   {
     "season": 1952,
@@ -24,7 +26,8 @@
     "wins": 6,
     "poles": 5,
     "podiums": 6,
-    "points": 36
+    "points": 36,
+    "image": "assets/images/1952-Alberto-Ascari-1.webp"
   },
   {
     "season": 1953,
@@ -33,7 +36,8 @@
     "wins": 5,
     "poles": 6,
     "podiums": 5,
-    "points": 34.5
+    "points": 34.5,
+    "image": "assets/images/1953-Alberto-Ascari-1.webp"
   },
   {
     "season": 1954,
@@ -42,7 +46,8 @@
     "wins": 6,
     "poles": 5,
     "podiums": 7,
-    "points": 42
+    "points": 42,
+    "image": "assets/images/1954-Juan-Manuel-Fangio-1.webp"
   },
   {
     "season": 1955,
@@ -51,7 +56,8 @@
     "wins": 4,
     "poles": 3,
     "podiums": 5,
-    "points": 40
+    "points": 40,
+    "image": "assets/images/1955-Juan-Manuel-Fangio-1.webp"
   },
   {
     "season": 1956,
@@ -60,7 +66,8 @@
     "wins": 3,
     "poles": 6,
     "podiums": 5,
-    "points": 30
+    "points": 30,
+    "image": "assets/images/1956-Juan-Manuel-Fangio-1.webp"
   },
   {
     "season": 1957,
@@ -69,7 +76,8 @@
     "wins": 4,
     "poles": 4,
     "podiums": 6,
-    "points": 40
+    "points": 40,
+    "image": "assets/images/1957-Juan-Manuel-Fangio-1.webp"
   },
   {
     "season": 1958,
@@ -78,7 +86,8 @@
     "wins": 1,
     "poles": 4,
     "podiums": 7,
-    "points": 42
+    "points": 42,
+    "image": "assets/images/1958-Mike-Hawthorn-1.webp"
   },
   {
     "season": 1959,
@@ -87,7 +96,8 @@
     "wins": 2,
     "poles": 1,
     "podiums": 5,
-    "points": 31
+    "points": 31,
+    "image": "assets/images/1959-Jack-Brabham-1.webp"
   },
   {
     "season": 1960,
@@ -96,7 +106,8 @@
     "wins": 5,
     "poles": 3,
     "podiums": 5,
-    "points": 43
+    "points": 43,
+    "image": "assets/images/1960-Jack-Brabham-1.webp"
   },
   {
     "season": 1961,
@@ -105,7 +116,8 @@
     "wins": 2,
     "poles": 5,
     "podiums": 6,
-    "points": 34
+    "points": 34,
+    "image": "assets/images/1961-Phil-Hill-1.webp"
   },
   {
     "season": 1962,
@@ -114,7 +126,8 @@
     "wins": 4,
     "poles": 1,
     "podiums": 6,
-    "points": 42
+    "points": 42,
+    "image": "assets/images/1962-Graham-Hill-1.webp"
   },
   {
     "season": 1963,
@@ -123,7 +136,8 @@
     "wins": 7,
     "poles": 7,
     "podiums": 9,
-    "points": 54
+    "points": 54,
+    "image": "assets/images/1963-Jim-Clark-1.webp"
   },
   {
     "season": 1964,
@@ -132,7 +146,8 @@
     "wins": 2,
     "poles": 2,
     "podiums": 6,
-    "points": 40
+    "points": 40,
+    "image": "assets/images/1964-John-Surtees-1.webp"
   },
   {
     "season": 1965,
@@ -141,7 +156,8 @@
     "wins": 6,
     "poles": 6,
     "podiums": 6,
-    "points": 54
+    "points": 54,
+    "image": "assets/images/1965-Jim-Clark-1.webp"
   },
   {
     "season": 1966,
@@ -150,7 +166,8 @@
     "wins": 4,
     "poles": 3,
     "podiums": 5,
-    "points": 42
+    "points": 42,
+    "image": "assets/images/1966-Jack-Brabham-1.webp"
   },
   {
     "season": 1967,
@@ -159,7 +176,8 @@
     "wins": 2,
     "poles": 0,
     "podiums": 8,
-    "points": 51
+    "points": 51,
+    "image": "assets/images/1967-Denny-Hulme-1.webp"
   },
   {
     "season": 1968,
@@ -168,7 +186,8 @@
     "wins": 3,
     "poles": 2,
     "podiums": 6,
-    "points": 48
+    "points": 48,
+    "image": "assets/images/1968-Graham-Hill-1.webp"
   },
   {
     "season": 1969,
@@ -177,7 +196,8 @@
     "wins": 6,
     "poles": 2,
     "podiums": 7,
-    "points": 63
+    "points": 63,
+    "image": "assets/images/1969-Jackie-Stewart-1.webp"
   },
   {
     "season": 1970,
@@ -186,7 +206,8 @@
     "wins": 5,
     "poles": 3,
     "podiums": 5,
-    "points": 45
+    "points": 45,
+    "image": "assets/images/1970-Jochen-Rindt-1.webp"
   },
   {
     "season": 1971,
@@ -195,7 +216,8 @@
     "wins": 6,
     "poles": 6,
     "podiums": 7,
-    "points": 62
+    "points": 62,
+    "image": "assets/images/1971-Jackie-Stewart-1.webp"
   },
   {
     "season": 1972,
@@ -204,7 +226,8 @@
     "wins": 5,
     "poles": 3,
     "podiums": 8,
-    "points": 61
+    "points": 61,
+    "image": "assets/images/1972-Emerson-Fittipaldi-1.webp"
   },
   {
     "season": 1973,
@@ -213,7 +236,8 @@
     "wins": 5,
     "poles": 3,
     "podiums": 8,
-    "points": 71
+    "points": 71,
+    "image": "assets/images/1973-Jackie-Stewart-1.webp"
   },
   {
     "season": 1974,
@@ -222,7 +246,8 @@
     "wins": 3,
     "poles": 2,
     "podiums": 7,
-    "points": 55
+    "points": 55,
+    "image": "assets/images/1974-Emerson-Fittipaldi-1.webp"
   },
   {
     "season": 1975,
@@ -231,7 +256,8 @@
     "wins": 5,
     "poles": 9,
     "podiums": 8,
-    "points": 64.5
+    "points": 64.5,
+    "image": "assets/images/1975-Niki-Lauda-1.webp"
   },
   {
     "season": 1976,
@@ -240,7 +266,8 @@
     "wins": 6,
     "poles": 8,
     "podiums": 8,
-    "points": 69
+    "points": 69,
+    "image": "assets/images/1976-James-Hunt-1.webp"
   },
   {
     "season": 1977,
@@ -249,7 +276,8 @@
     "wins": 3,
     "poles": 2,
     "podiums": 10,
-    "points": 72
+    "points": 72,
+    "image": "assets/images/1977-Niki-Lauda-1.webp"
   },
   {
     "season": 1978,
@@ -258,7 +286,8 @@
     "wins": 6,
     "poles": 8,
     "podiums": 7,
-    "points": 64
+    "points": 64,
+    "image": "assets/images/1978-Mario-Andretti-1.webp"
   },
   {
     "season": 1979,
@@ -267,7 +296,8 @@
     "wins": 3,
     "poles": 1,
     "podiums": 6,
-    "points": 51
+    "points": 51,
+    "image": "assets/images/1979-Jody-Scheckter-1.webp"
   },
   {
     "season": 1980,
@@ -276,7 +306,8 @@
     "wins": 5,
     "poles": 3,
     "podiums": 10,
-    "points": 67
+    "points": 67,
+    "image": "assets/images/1980-Alan-Jones-1.webp"
   },
   {
     "season": 1981,
@@ -285,7 +316,8 @@
     "wins": 3,
     "poles": 4,
     "podiums": 7,
-    "points": 50
+    "points": 50,
+    "image": "assets/images/1981-Nelson-Piquet-1.webp"
   },
   {
     "season": 1982,
@@ -294,7 +326,8 @@
     "wins": 1,
     "poles": 1,
     "podiums": 6,
-    "points": 44
+    "points": 44,
+    "image": "assets/images/1982-Keke-Rosberg-1.webp"
   },
   {
     "season": 1983,
@@ -303,7 +336,8 @@
     "wins": 3,
     "poles": 1,
     "podiums": 8,
-    "points": 59
+    "points": 59,
+    "image": "assets/images/1983-Nelson-Piquet-1.webp"
   },
   {
     "season": 1984,
@@ -312,7 +346,8 @@
     "wins": 5,
     "poles": 0,
     "podiums": 9,
-    "points": 72
+    "points": 72,
+    "image": "assets/images/1984-Niki-Lauda-1.webp"
   },
   {
     "season": 1985,
@@ -321,7 +356,8 @@
     "wins": 5,
     "poles": 2,
     "podiums": 11,
-    "points": 73
+    "points": 73,
+    "image": "assets/images/1985-Alain-Prost-1.webp"
   },
   {
     "season": 1986,
@@ -330,7 +366,8 @@
     "wins": 4,
     "poles": 1,
     "podiums": 11,
-    "points": 72
+    "points": 72,
+    "image": "assets/images/1986-Alain-Prost-1.webp"
   },
   {
     "season": 1987,
@@ -339,7 +376,8 @@
     "wins": 3,
     "poles": 4,
     "podiums": 11,
-    "points": 73
+    "points": 73,
+    "image": "assets/images/1987-Nelson-Piquet-1.webp"
   },
   {
     "season": 1988,
@@ -348,7 +386,8 @@
     "wins": 8,
     "poles": 13,
     "podiums": 11,
-    "points": 90
+    "points": 90,
+    "image": "assets/images/1988-Ayrton-Senna-1.webp"
   },
   {
     "season": 1989,
@@ -357,7 +396,8 @@
     "wins": 4,
     "poles": 2,
     "podiums": 11,
-    "points": 76
+    "points": 76,
+    "image": "assets/images/1989-Alain-Prost-1.webp"
   },
   {
     "season": 1990,
@@ -366,7 +406,8 @@
     "wins": 6,
     "poles": 10,
     "podiums": 11,
-    "points": 78
+    "points": 78,
+    "image": "assets/images/1990-Ayrton-Senna-1.webp"
   },
   {
     "season": 1991,
@@ -375,7 +416,8 @@
     "wins": 7,
     "poles": 8,
     "podiums": 12,
-    "points": 96
+    "points": 96,
+    "image": "assets/images/1991-Ayrton-Senna-1.webp"
   },
   {
     "season": 1992,
@@ -384,7 +426,8 @@
     "wins": 9,
     "poles": 14,
     "podiums": 12,
-    "points": 108
+    "points": 108,
+    "image": "assets/images/1992-Nigel-Mansell-1.webp"
   },
   {
     "season": 1993,
@@ -393,7 +436,8 @@
     "wins": 7,
     "poles": 13,
     "podiums": 12,
-    "points": 99
+    "points": 99,
+    "image": "assets/images/1993-Alain-Prost-1.webp"
   },
   {
     "season": 1994,
@@ -402,7 +446,8 @@
     "wins": 8,
     "poles": 6,
     "podiums": 10,
-    "points": 92
+    "points": 92,
+    "image": "assets/images/1994-Michael-Schumacher-1.webp"
   },
   {
     "season": 1995,
@@ -411,7 +456,8 @@
     "wins": 9,
     "poles": 4,
     "podiums": 11,
-    "points": 102
+    "points": 102,
+    "image": "assets/images/1995-Michael-Schumacher-1.webp"
   },
   {
     "season": 1996,
@@ -420,7 +466,8 @@
     "wins": 8,
     "poles": 9,
     "podiums": 10,
-    "points": 97
+    "points": 97,
+    "image": "assets/images/1996-Damon-Hill-1.webp"
   },
   {
     "season": 1997,
@@ -429,7 +476,8 @@
     "wins": 7,
     "poles": 10,
     "podiums": 8,
-    "points": 81
+    "points": 81,
+    "image": "assets/images/1997-Jacques-Villeneuve-1.webp"
   },
   {
     "season": 1998,
@@ -438,7 +486,8 @@
     "wins": 8,
     "poles": 9,
     "podiums": 11,
-    "points": 100
+    "points": 100,
+    "image": "assets/images/1998-Mika-Hakkinen-1.webp"
   },
   {
     "season": 1999,
@@ -447,7 +496,8 @@
     "wins": 5,
     "poles": 11,
     "podiums": 10,
-    "points": 76
+    "points": 76,
+    "image": "assets/images/1999-Mika-Hakkinen-1.webp"
   },
   {
     "season": 2000,
@@ -456,7 +506,8 @@
     "wins": 9,
     "poles": 9,
     "podiums": 12,
-    "points": 108
+    "points": 108,
+    "image": "assets/images/2000-Michael-Schumacher-1.webp"
   },
   {
     "season": 2001,
@@ -465,7 +516,8 @@
     "wins": 9,
     "poles": 11,
     "podiums": 14,
-    "points": 123
+    "points": 123,
+    "image": "assets/images/2001-Michael-Schumacher-1.webp"
   },
   {
     "season": 2002,
@@ -474,7 +526,8 @@
     "wins": 11,
     "poles": 7,
     "podiums": 17,
-    "points": 144
+    "points": 144,
+    "image": "assets/images/2002-Michael-Schumacher-1.webp"
   },
   {
     "season": 2003,
@@ -483,7 +536,8 @@
     "wins": 6,
     "poles": 5,
     "podiums": 8,
-    "points": 93
+    "points": 93,
+    "image": "assets/images/2003-Michael-Schumacher-1.webp"
   },
   {
     "season": 2004,
@@ -492,7 +546,8 @@
     "wins": 13,
     "poles": 8,
     "podiums": 15,
-    "points": 148
+    "points": 148,
+    "image": "assets/images/2004-Michael-Schumacher-1.webp"
   },
   {
     "season": 2005,
@@ -501,7 +556,8 @@
     "wins": 7,
     "poles": 6,
     "podiums": 15,
-    "points": 133
+    "points": 133,
+    "image": "assets/images/2005-Fernando-Alonso-1.webp"
   },
   {
     "season": 2006,
@@ -510,7 +566,8 @@
     "wins": 7,
     "poles": 6,
     "podiums": 14,
-    "points": 134
+    "points": 134,
+    "image": "assets/images/2006-Fernando-Alonso-1.webp"
   },
   {
     "season": 2007,
@@ -519,7 +576,8 @@
     "wins": 6,
     "poles": 3,
     "podiums": 12,
-    "points": 110
+    "points": 110,
+    "image": "assets/images/2007-Kimi-Raikkonen-1.webp"
   },
   {
     "season": 2008,
@@ -528,7 +586,8 @@
     "wins": 5,
     "poles": 7,
     "podiums": 10,
-    "points": 98
+    "points": 98,
+    "image": "assets/images/2008-Lewis-Hamilton-1.webp"
   },
   {
     "season": 2009,
@@ -537,7 +596,8 @@
     "wins": 6,
     "poles": 4,
     "podiums": 9,
-    "points": 95
+    "points": 95,
+    "image": "assets/images/2009-Jenson-Button-1.webp"
   },
   {
     "season": 2010,
@@ -546,7 +606,8 @@
     "wins": 5,
     "poles": 10,
     "podiums": 10,
-    "points": 256
+    "points": 256,
+    "image": "assets/images/2010-Sebastian-Vettel-1.webp"
   },
   {
     "season": 2011,
@@ -555,7 +616,8 @@
     "wins": 11,
     "poles": 15,
     "podiums": 17,
-    "points": 392
+    "points": 392,
+    "image": "assets/images/2011-Sebastian-Vettel-1.webp"
   },
   {
     "season": 2012,
@@ -564,7 +626,8 @@
     "wins": 5,
     "poles": 6,
     "podiums": 10,
-    "points": 281
+    "points": 281,
+    "image": "assets/images/2012-Sebastian-Vettel-1.webp"
   },
   {
     "season": 2013,
@@ -573,7 +636,8 @@
     "wins": 13,
     "poles": 9,
     "podiums": 16,
-    "points": 397
+    "points": 397,
+    "image": "assets/images/2013-Sebastian-Vettel-1.webp"
   },
   {
     "season": 2014,
@@ -582,7 +646,8 @@
     "wins": 11,
     "poles": 7,
     "podiums": 16,
-    "points": 384
+    "points": 384,
+    "image": "assets/images/2014-Lewis-Hamilton-1.webp"
   },
   {
     "season": 2015,
@@ -591,7 +656,8 @@
     "wins": 10,
     "poles": 11,
     "podiums": 17,
-    "points": 381
+    "points": 381,
+    "image": "assets/images/2015-Lewis-Hamilton-1.webp"
   },
   {
     "season": 2016,
@@ -600,7 +666,8 @@
     "wins": 9,
     "poles": 8,
     "podiums": 16,
-    "points": 385
+    "points": 385,
+    "image": "assets/images/2016-Nico-Rosberg-1.webp"
   },
   {
     "season": 2017,
@@ -609,7 +676,8 @@
     "wins": 9,
     "poles": 11,
     "podiums": 13,
-    "points": 363
+    "points": 363,
+    "image": "assets/images/2017-Lewis-Hamilton-1.webp"
   },
   {
     "season": 2018,
@@ -618,7 +686,8 @@
     "wins": 11,
     "poles": 11,
     "podiums": 17,
-    "points": 408
+    "points": 408,
+    "image": "assets/images/2018-Lewis-Hamilton-1.webp"
   },
   {
     "season": 2019,
@@ -627,7 +696,8 @@
     "wins": 11,
     "poles": 5,
     "podiums": 17,
-    "points": 413
+    "points": 413,
+    "image": "assets/images/2019-Lewis-Hamilton-1.webp"
   },
   {
     "season": 2020,
@@ -636,7 +706,8 @@
     "wins": 11,
     "poles": 10,
     "podiums": 14,
-    "points": 347
+    "points": 347,
+    "image": "assets/images/2020-Lewis-Hamilton-1.webp"
   },
   {
     "season": 2021,
@@ -645,7 +716,8 @@
     "wins": 10,
     "poles": 10,
     "podiums": 18,
-    "points": 395.5
+    "points": 395.5,
+    "image": "assets/images/2021-Max-Verstappen-1.webp"
   },
   {
     "season": 2022,
@@ -654,7 +726,8 @@
     "wins": 15,
     "poles": 7,
     "podiums": 17,
-    "points": 454
+    "points": 454,
+    "image": "assets/images/2022-Max-Verstappen-1.webp"
   },
   {
     "season": 2023,
@@ -663,7 +736,8 @@
     "wins": 19,
     "poles": 12,
     "podiums": 21,
-    "points": 575
+    "points": 575,
+    "image": "assets/images/2023-Max-Verstappen-1.webp"
   },
   {
     "season": 2024,
@@ -672,7 +746,8 @@
     "wins": 9,
     "poles": 8,
     "podiums": 14,
-    "points": 437
+    "points": 437,
+    "image": "assets/images/2024-Max-Verstappen-1.webp"
   },
   {
     "season": 2025,
@@ -681,7 +756,8 @@
     "wins": 7,
     "poles": 7,
     "podiums": 18,
-    "points": 423
+    "points": 423,
+    "image": "assets/images/2025-Lando-Norris-1.webp"
   },
   {
     "season": 2026,
@@ -690,6 +766,7 @@
     "wins": 10,
     "poles": 7,
     "podiums": 18,
-    "points": 442
+    "points": 442,
+    "image": "assets/images/2026-Kimi-Antonelli-1.webp"
   }
 ]

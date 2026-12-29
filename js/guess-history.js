@@ -2,8 +2,9 @@ export function initializeGuessHistory(compareGuess) {
 	const guessList = document.querySelector("#guess-list");
 	const searchInput = document.querySelector("#driver-search");
 	const searchStatus = document.querySelector("#search-status");
+	const mysteryBox = document.querySelector("#mystery-box");
 
-	if (!guessList || !searchInput || !searchStatus) {
+	if (!guessList || !searchInput || !searchStatus || !mysteryBox) {
 		return () => false;
 	}
 
@@ -56,6 +57,11 @@ export function initializeGuessHistory(compareGuess) {
 		if (comparison.isCorrectAnswer) {
 			gameWon = true;
 			searchInput.disabled = true;
+			const championImage = document.createElement("img");
+			championImage.src = champion.image;
+			championImage.alt = `${champion.driver}, ${champion.season} Formula One World Champion`;
+			mysteryBox.replaceChildren(championImage);
+			mysteryBox.setAttribute("aria-label", championImage.alt);
 		} else if (guessCount === guessSlots.length) {
 			searchInput.disabled = true;
 			searchInput.placeholder = "All 8 guesses used";

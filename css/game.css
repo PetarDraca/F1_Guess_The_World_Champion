@@ -34,6 +34,13 @@
 	line-height: 1;
 }
 
+.mystery-box img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
 .search-label {
 	display: block;
 	margin-bottom: 0.65rem;
