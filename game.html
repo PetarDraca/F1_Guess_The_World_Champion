@@ -9,31 +9,77 @@
 	<link rel="stylesheet" href="css/game.css">
 </head>
 <body>
+	<div class="champion-backdrop" aria-hidden="true">
+		<ol id="champion-backdrop-list"></ol>
+	</div>
 	<main class="game-screen">
 		<section class="game-panel" aria-label="Champion guessing game">
 			<div class="game-controls">
-				<div class="search-panel">
-					<label class="search-label" for="driver-search">Search for a champion</label>
-					<div class="search-control">
-						<input
-							class="driver-search"
-							type="search"
-							id="driver-search"
-							name="driver-search"
-							placeholder="Search driver or season..."
-							autocomplete="off"
-							disabled
-							role="combobox"
-							aria-autocomplete="list"
-							aria-expanded="false"
-							aria-controls="champion-suggestions"
-							aria-describedby="search-status"
-						>
-						<ul class="search-suggestions" id="champion-suggestions" role="listbox" aria-label="Champion seasons" hidden></ul>
-						<p class="search-status" id="search-status" role="status" aria-live="polite" hidden></p>
+				<div class="search-tools">
+					<button
+						class="rules-toggle"
+						id="rules-toggle"
+						type="button"
+						aria-expanded="false"
+						aria-controls="rules-panel"
+					>Rules</button>
+					<div class="search-panel">
+						<label class="search-label" for="driver-search">Search for a champion</label>
+						<div class="search-control">
+							<input
+								class="driver-search"
+								type="search"
+								id="driver-search"
+								name="driver-search"
+								placeholder="Search driver or season..."
+								autocomplete="off"
+								disabled
+								role="combobox"
+								aria-autocomplete="list"
+								aria-expanded="false"
+								aria-controls="champion-suggestions"
+								aria-describedby="search-status"
+							>
+							<ul class="search-suggestions" id="champion-suggestions" role="listbox" aria-label="Champion seasons" hidden></ul>
+							<p class="search-status" id="search-status" role="status" aria-live="polite" hidden></p>
+						</div>
 					</div>
+					<section class="rules-panel" id="rules-panel" aria-labelledby="rules-heading" hidden>
+						<h2 id="rules-heading">Game Rules</h2>
+						<p>Find the exact driver and season. You have up to eight guesses.</p>
+						<dl class="rules-list">
+							<div>
+								<dt>Driver - Season</dt>
+								<dd>Both must match the champion. A correct guess turns the full row <span class="rules-color rules-color--green">green</span>.</dd>
+							</div>
+							<div>
+								<dt>Decade</dt>
+								<dd><span class="rules-color rules-color--green">Green</span> means the same decade. <span class="rules-color rules-color--yellow">Yellow</span> means the answer is in the decade immediately before or after.</dd>
+							</div>
+							<div>
+								<dt>Team</dt>
+								<dd><span class="rules-color rules-color--green">Green</span> means the same title-season team. <span class="rules-color rules-color--yellow">Yellow</span> means the champion raced for that team in another season.</dd>
+							</div>
+							<div>
+								<dt>Wins and Poles</dt>
+								<dd>Season totals: <span class="rules-color rules-color--green">green</span> means exact; <span class="rules-color rules-color--yellow">yellow</span> means within one. Arrows show whether the answer is higher or lower.</dd>
+							</div>
+							<div>
+								<dt>Podiums</dt>
+								<dd>Season total: <span class="rules-color rules-color--green">green</span> means exact; <span class="rules-color rules-color--yellow">yellow</span> means within two. The arrow points toward the answer.</dd>
+							</div>
+							<div>
+								<dt>Points</dt>
+								<dd>Season total: <span class="rules-color rules-color--green">green</span> means exact; <span class="rules-color rules-color--yellow">yellow</span> means within ten. The arrow points toward the answer.</dd>
+							</div>
+						</dl>
+						<p class="rules-key"><span class="rules-swatch rules-swatch--green"></span>Exact match <span class="rules-swatch rules-swatch--yellow"></span>Close match</p>
+					</section>
 				</div>
-				<div class="mystery-box" id="mystery-box" role="img" aria-label="Mystery world champion">?</div>
+				<div class="mystery-controls">
+					<div class="mystery-box" id="mystery-box" role="img" aria-label="Mystery world champion">?</div>
+					<button class="play-again" id="play-again" type="button" hidden>Play Again</button>
+				</div>
 			</div>
 
 			<div class="guess-history">
@@ -64,6 +110,7 @@
 			</div>
 		</section>
 	</main>
+	<script type="module" src="js/champion-backdrop.js"></script>
 	<script type="module" src="js/main.js"></script>
 </body>
 </html>

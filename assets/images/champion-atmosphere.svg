@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <filter id="soft-trophy" x="-30%" y="-25%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <pattern id="checkers" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 0h14v14H0zM14 14h14v14H14z" fill="#d8b66a"/>
+    </pattern>
+  </defs>
+
+  <g stroke="#d8b66a" stroke-linecap="round" stroke-linejoin="round">
+    <g opacity=".12" filter="url(#soft-trophy)" stroke-width="18">
+      <path d="M1298 305h150v62c0 62-32 107-75 126-43-19-75-64-75-126v-62zM1298 326h-42v43c0 49 25 80 67 89m125-132h42v43c0 49-25 80-67 89m-50 64v72m-45 17h90m-75-17h60"/>
+    </g>
+    <g opacity=".17" stroke-width="3">
+      <path d="M1298 305h150v62c0 62-32 107-75 126-43-19-75-64-75-126v-62zM1298 326h-42v43c0 49 25 80 67 89m125-132h42v43c0 49-25 80-67 89m-50 64v72m-45 17h90m-75-17h60"/>
+    </g>
+  </g>
+
+  <g fill="#d8b66a" opacity=".42">
+    <path d="m547 170 7 19 19 7-19 7-7 19-7-19-19-7 19-7zm435 184 5 14 14 5-14 5-5 14-5-14-14-5 14-5zm-594 367 6 17 17 6-17 6-6 17-6-17-17-6 17-6zm847-469 5 15 15 5-15 5-5 15-5-15-15-5 15-5z"/>
+    <circle cx="708" cy="254" r="3"/>
+    <circle cx="1110" cy="621" r="3"/>
+    <circle cx="451" cy="518" r="2.5"/>
+  </g>
+
+  <g stroke="#641923" stroke-linecap="round" opacity=".19">
+    <path d="M-80 798c192-5 231-157 411-157 183 0 210 174 390 174 176 0 207-155 381-155 194 0 241 177 578 133" stroke-width="18"/>
+    <path d="M-80 798c192-5 231-157 411-157 183 0 210 174 390 174 176 0 207-155 381-155 194 0 241 177 578 133" stroke="#d8b66a" stroke-dasharray="2 28" stroke-width="2"/>
+  </g>
+
+  <path d="M1384 770h168v168h-168z" fill="url(#checkers)" opacity=".08"/>
+</svg>

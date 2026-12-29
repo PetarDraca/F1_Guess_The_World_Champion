@@ -3,14 +3,29 @@ export function initializeGuessHistory(compareGuess) {
 	const searchInput = document.querySelector("#driver-search");
 	const searchStatus = document.querySelector("#search-status");
 	const mysteryBox = document.querySelector("#mystery-box");
+	const playAgainButton = document.querySelector("#play-again");
 
-	if (!guessList || !searchInput || !searchStatus || !mysteryBox) {
+	if (!guessList || !searchInput || !searchStatus || !mysteryBox || !playAgainButton) {
 		return () => false;
 	}
 
 	const guessSlots = Array.from(guessList.querySelectorAll(".guess-slot"));
 	let guessCount = 0;
 	let gameWon = false;
+
+	function afterAnimations(elements, callback) {
+		const animations = elements.flatMap((element) =>
+			typeof element.getAnimations === "function" ? element.getAnimations() : []
+		);
+
+		if (animations.length === 0) {
+			callback();
+			return;
+		}
+
+		Promise.all(animations.map((animation) => animation.finished.catch(() => {})))
+			.then(callback);
+	}
 
 	function revealChampion(champion) {
 		const championImage = document.createElement("img");
@@ -21,38 +36,22 @@ export function initializeGuessHistory(compareGuess) {
 		mysteryBox.replaceChildren(championImage);
 		mysteryBox.setAttribute("aria-label", championImage.alt);
 
-		const championImageAnimations = typeof championImage.getAnimations === "function"
-			? championImage.getAnimations()
-			: [];
-		const revealCaption = () => {
+		afterAnimations([championImage], () => {
 			const championCaption = document.createElement("span");
 			championCaption.className = "mystery-caption";
 			championCaption.textContent = `${champion.season} - ${champion.driver}`;
 			mysteryBox.append(championCaption);
-		};
-
-		if (championImageAnimations.length === 0) {
-			revealCaption();
-			return;
-		}
-
-		Promise.all(championImageAnimations.map((animation) => animation.finished.catch(() => {})))
-			.then(revealCaption);
+			afterAnimations([championCaption], () => {
+				playAgainButton.hidden = false;
+			});
+		});
 	}
 
 	function revealAfterCellAnimations(cells, champion) {
-		const animations = cells.flatMap((cell) =>
-			typeof cell.getAnimations === "function" ? cell.getAnimations() : []
-		);
-
-		if (animations.length === 0) {
-			revealChampion(champion);
-			return;
-		}
-
-		Promise.all(animations.map((animation) => animation.finished.catch(() => {})))
-			.then(() => revealChampion(champion));
+		afterAnimations(cells, () => revealChampion(champion));
 	}
+
+	playAgainButton.addEventListener("click", () => window.location.reload());
 
 	return function addGuess(champion) {
 		if (gameWon || guessCount >= guessSlots.length) {

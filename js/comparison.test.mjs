@@ -87,11 +87,15 @@ test("only the exact driver-season pair is a win", () => {
 test("winning guess waits for the row animation before revealing the image and caption", async () => {
 	let finishCellAnimations;
 	let finishImageAnimation;
+	let finishCaptionAnimation;
 	const cellAnimationsFinished = new Promise((resolve) => {
 		finishCellAnimations = resolve;
 	});
 	const imageAnimationFinished = new Promise((resolve) => {
 		finishImageAnimation = resolve;
+	});
+	const captionAnimationFinished = new Promise((resolve) => {
+		finishCaptionAnimation = resolve;
 	});
 	const row = {
 		cells: [],
@@ -108,13 +112,22 @@ test("winning guess waits for the row animation before revealing the image and c
 		append(...children) { this.children.push(...children); },
 		setAttribute(name, value) { this.attributes[name] = value; },
 	};
+	const playAgainButton = {
+		hidden: true,
+		eventHandlers: {},
+		addEventListener(name, handler) { this.eventHandlers[name] = handler; },
+	};
 	const originalDocument = globalThis.document;
+	const originalWindow = globalThis.window;
+	let reloadCount = 0;
+	globalThis.window = { location: { reload() { reloadCount += 1; } } };
 	globalThis.document = {
 		querySelector(selector) {
 			return selector === "#guess-list"
 				? { querySelectorAll: () => [row] }
 				: selector === "#driver-search" ? input
-					: selector === "#mystery-box" ? mysteryBox : status;
+					: selector === "#mystery-box" ? mysteryBox
+						: selector === "#play-again" ? playAgainButton : status;
 		},
 		createElement(tagName) {
 			const element = {
@@ -128,6 +141,8 @@ test("winning guess waits for the row animation before revealing the image and c
 				element.getAnimations = () => [{ finished: cellAnimationsFinished }];
 			} else if (tagName === "img") {
 				element.getAnimations = () => [{ finished: imageAnimationFinished }];
+			} else if (tagName === "span") {
+				element.getAnimations = () => [{ finished: captionAnimationFinished }];
 			}
 			return element;
 		},
@@ -155,8 +170,20 @@ test("winning guess waits for the row animation before revealing the image and c
 	finishImageAnimation();
 	await new Promise((resolve) => setImmediate(resolve));
 	assert.equal(mysteryBox.children[1].textContent, "2005 - Fernando Alonso");
+		assert.equal(playAgainButton.hidden, true);
+
+		finishCaptionAnimation();
+		await new Promise((resolve) => setImmediate(resolve));
+		assert.equal(playAgainButton.hidden, false);
+		playAgainButton.eventHandlers.click();
+		assert.equal(reloadCount, 1);
 	} finally {
 		globalThis.document = originalDocument;
+		if (originalWindow === undefined) {
+			delete globalThis.window;
+		} else {
+			globalThis.window = originalWindow;
+		}
 	}
 });
 

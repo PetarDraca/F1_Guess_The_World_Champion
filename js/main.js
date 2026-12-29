@@ -2,6 +2,9 @@ import { initializeSearch } from "./search.js";
 import { initializeGame } from "./game.js";
 import { initializeGuessHistory } from "./guess-history.js";
 import { initializeComparison } from "./comparison.js";
+import { initializeRules } from "./rules.js";
+
+initializeRules();
 
 async function initializePage() {
 	const targetChampion = await initializeGame();
