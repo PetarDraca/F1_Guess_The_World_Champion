@@ -9,7 +9,7 @@ initializeRules();
 async function initializePage() {
 	const targetChampion = await initializeGame();
 	const compareGuess = await initializeComparison(targetChampion);
-	const addGuess = initializeGuessHistory(compareGuess);
+	const addGuess = initializeGuessHistory(compareGuess, targetChampion);
 	await initializeSearch(addGuess);
 }
 

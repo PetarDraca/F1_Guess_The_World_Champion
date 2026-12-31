@@ -1,4 +1,4 @@
-export function initializeGuessHistory(compareGuess) {
+export function initializeGuessHistory(compareGuess, targetChampion) {
 	const guessList = document.querySelector("#guess-list");
 	const searchInput = document.querySelector("#driver-search");
 	const searchStatus = document.querySelector("#search-status");
@@ -104,6 +104,7 @@ export function initializeGuessHistory(compareGuess) {
 			searchInput.placeholder = "All 8 guesses used";
 			searchStatus.textContent = "All 8 guesses used.";
 			searchStatus.hidden = false;
+			revealAfterCellAnimations(cells, targetChampion);
 		}
 
 		return true;
